@@ -12,7 +12,7 @@ ruby yenilik.rb
 
 ## Test (ağsız, API anahtarı gerekmez)
 ```
-ruby -Ilib -Itest -e 'Dir["test/**/*_test.rb"].sort.each { |f| require File.expand_path(f) }'
+ruby -Ilib -Itest test/all.rb
 ```
 Tüm testler yeşil olmadan commit/teslim yok.
 

@@ -8,6 +8,8 @@ module Yenilik
     ANSI = { green: 32, red: 31, yellow: 33, cyan: 36, bold: 1 }.freeze
     STATUS_STYLE = { agree: :green, disagree: :red, unreliable: :yellow, error: :yellow }.freeze
     RULE = ("=" * 64).freeze
+    TABLE_HEADERS = ["Adım", "Sen", "Model (en olası)", "Puan"].freeze
+    LABEL_WIDTH = 22
 
     def self.paint(text, style, color) = color ? "\e[#{ANSI.fetch(style)}m#{text}\e[0m" : text
 
@@ -46,6 +48,36 @@ module Yenilik
         "Sen #{label(result, result.user_choice)} dedin → #{outcome}."
     end
 
+    def self.short(text, width = LABEL_WIDTH) = text.length > width ? "#{text[0, width - 1]}…" : text
+
+    def self.signed(number) = number.positive? ? "+#{number}" : number.to_s
+
+    def self.table_rows(results)
+      results.map do |result|
+        user = short(label(result, result.user_choice))
+        if result.scored?
+          top_id, top_probability = result.decision.ranked.first
+          [result.step, user, "#{short(label(result, top_id))} #{percent(top_probability)}", signed(result.net)]
+        else
+          note = result.status == :error ? "yanıt yok" : "emin değil / Hiçbiri"
+          [result.step, user, note, "-"]
+        end
+      end
+    end
+
+    # Düz metin tablo (renk koduna bağlı değil, her terminalde okunur).
+    def self.table(results)
+      rows = [TABLE_HEADERS] + table_rows(results)
+      widths = TABLE_HEADERS.each_index.map { |index| rows.map { |row| row[index].length }.max }
+      border = "+#{widths.map { |width| '-' * (width + 2) }.join('+')}+"
+      render = lambda do |row|
+        cells = row.each_with_index.map { |cell, index| cell.ljust(widths[index]) }
+        "| #{cells.join(' | ')} |"
+      end
+
+      [border, render.call(rows.first), border, *rows.drop(1).map { |row| render.call(row) }, border].join("\n")
+    end
+
     def self.latency_summary(results)
       times = results.filter_map { |r| r.decision&.latency_ms }
       return "Model gecikmesi: ölçüm yok (yanıt alınamadı)." if times.empty?
@@ -63,7 +95,10 @@ module Yenilik
 
       rounds.each_with_index do |results, index|
         lines << paint("Tur #{index + 1}", :bold, color) if rounds.size > 1
+        lines << table(results)
+        lines << ""
         results.each { |r| lines << paint(step_line(r), STATUS_STYLE.fetch(r.status), color) }
+        lines << "" unless index == rounds.size - 1
       end
 
       lines << paint("-" * 64, :cyan, color)

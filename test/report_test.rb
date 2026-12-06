@@ -52,4 +52,33 @@ class ReportTest < Minitest::Test
     assert_includes karne, "Tur 2"
     assert_includes karne, "Toplam puan : 8 / 20"
   end
+
+  def test_table_is_aligned_and_shows_user_model_and_net_points
+    results = [result_for(:onbellekleme, model_decision), result_for(:paralellestirme, model_decision)]
+    lines = Yenilik::Report.table(results).lines.map(&:chomp)
+
+    assert_equal 1, lines.map(&:length).uniq.size, "tüm satırlar aynı genişlikte olmalı"
+    assert_includes lines[1], "Model (en olası)"
+    assert_includes lines[3], "Önbellekleme %80"
+    assert_includes lines[3], "+8"
+    assert_includes lines[4], "Paralelleştirme"
+    assert_includes lines[4], "0 |"
+  end
+
+  def test_table_marks_unscored_steps_and_shortens_long_labels
+    long = { uzun: "Çok uzun bir seçenek adı ki tabloyu taşırır ve kısaltılmalıdır", hicbiri: "Hiçbiri" }
+    none = decision(:hicbiri, { uzun: 0.1, hicbiri: 0.9 })
+    result = Yenilik::Scoring.score(step: "Adım 2", user_choice: :uzun, decision: none, labels: long)
+    table = Yenilik::Report.table([result])
+
+    assert_includes table, "emin değil / Hiçbiri"
+    assert_includes table, "…"
+    assert_includes Yenilik::Report.table([result_for(:onbellekleme, nil)]), "yanıt yok"
+  end
+
+  def test_karne_includes_table_before_detail_lines
+    karne = Yenilik::Report.karne(rounds: [[result_for(:onbellekleme, model_decision)]])
+
+    assert_operator karne.index("| Adım"), :<, karne.index("Adım 3 (Çözüm): Model")
+  end
 end

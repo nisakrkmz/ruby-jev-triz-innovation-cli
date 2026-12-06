@@ -27,7 +27,7 @@ ruby yenilik.rb
 Testler (ağsız, API anahtarı gerekmez):
 
 ```bash
-ruby -Ilib -Itest -e 'Dir["test/**/*_test.rb"].sort.each { |f| require File.expand_path(f) }'
+ruby -Ilib -Itest test/all.rb
 ```
 
 ## Akış
@@ -65,15 +65,20 @@ neden doğrulanamadığını ve adı verilmiş, kaynaklı en güçlü gerçek ü
 | Kaynak | Söylediği | Müşteri adı |
 |---|---|---|
 | TypeSafe (9 Ekim 2026 Series A duyurusu) | Fortune 500'ün yaklaşık **üçte biri** Jev kullanıyor | Verilmemiş |
+| TypeSafe CEO'su Diogo Almeida'nın WSJ'ye verdiği demeç (AI Weekly özeti, 2 Ekim 2026) | Fortune 500 şirketlerinin yaklaşık **%25**'i Jev'i kullanıyor | Verilmemiş |
 | Bloomberg, 9 Ekim 2026 | Aynı iddiayı aktarıyor; şirket **hiçbir isim vermeyi reddetmiş** | Verilmemiş |
 | a16z yatırım yazısı | Fortune 500 şirketlerinin **%25**'i Jev'i entegre etmiş | Verilmemiş |
 
+- CEO açıklamasını aktaran AI Weekly özeti: <https://aiweekly.co/alerts/typesafe-says-jev-reaches-25-of-fortune-500-trillion-tokens-daily>
+- WSJ'nin özgün haberi: <https://www.wsj.com/tech/ai/startup-typesafe-ais-jev-model-sparks-copycats-talk-of-llm-alternatives-e39ff57d>
 - Bloomberg: <https://www.bloomberg.com/news/articles/2026-10-09/andreessen-horowitz-backs-jev-maker-at-7-5-billion-value>
 - a16z: <https://a16z.com/announcement/investing-in-typesafe-ai/>
 
-Rakamlar birbirinden farklı (üçte bir ve %25), "kullanım"ın ne anlama geldiği (pilot mu, üretim mi) tanımlanmamış ve hiçbir
-bağımsız doğrulama yok. Bu yüzden iddia **şirketin kendi beyanı** olarak ele alındı; belirli bir Fortune 500 şirketine
-atfedilmedi.
+CEO'nun WSJ'ye verdiği demeç AI Weekly tarafından aktarılıyor; WSJ haberi isim vermiyor ve doğrudan erişim ücret duvarının
+arkasında olabilir. Rakamlar birbirinden farklı (üçte bir ve %25), "kullanım"ın ne anlama geldiği (pilot mu, üretim mi)
+tanımlanmamış ve hiçbir bağımsız doğrulama yok. Bunlar Fortune 500'den adlandırılmış müşteri referansları değil,
+TypeSafe ve yatırımcısının benimsenme iddialarıdır. Bu yüzden belirli bir şirkete veya doğrulanmış bir kullanım senaryosuna
+atfedilmemiştir.
 
 ### 2) Adı verilmiş, kaynaklı en güçlü üretim örneği: Jack & Jill
 
@@ -164,14 +169,22 @@ Bir tur daha (yeni senaryo)? (e/h): h
 ================================================================
 KARNE - YENİLİK ALGORİTMASI
 ================================================================
-Adım 2 (Problem): Model %100 Uygulama yavaş dedi (2. güçlü: %0 AI ile çok kod üretiliyor, code review darboğaz oldu). Sen Uygulama yavaş dedin → +10 puan.
-Adım 3a (Çelişki): Model %83 Bellek ve altyapı maliyeti artar dedi (2. güçlü: %12 Kod karmaşıklığı artar). Sen Kod karmaşıklığı artar dedin → +1 puan, 2 ceza puanı.
-Adım 3b (Çözüm): Model %66 Profil çıkar, tek darboğazı düzelt dedi (2. güçlü: %32 Asenkron kuyruk). Sen Sistemi baştan yaz dedin → +0 puan, 2 ceza puanı.
++-------------------+------------------------+----------------------------+------+
+| Adım              | Sen                    | Model (en olası)           | Puan |
++-------------------+------------------------+----------------------------+------+
+| Adım 2 (Problem)  | AI ile çok kod üretil… | Uygulama yavaş %100        | -2   |
+| Adım 3a (Çelişki) | Teslim süresi uzar     | Hata kaçırma riski ar… %74 | 0    |
+| Adım 3b (Çözüm)   | Asenkron review kuyru… | Karar modeliyle risk … %64 | +2   |
++-------------------+------------------------+----------------------------+------+
+
+Adım 2 (Problem): Model %100 Uygulama yavaş dedi (2. güçlü: %0 AI ile çok kod üretiliyor, code review darboğaz oldu). Sen AI ile çok kod üretiliyor, code review darboğaz oldu dedin → +0 puan, 2 ceza puanı.
+Adım 3a (Çelişki): Model %74 Hata kaçırma riski artar dedi (2. güçlü: %21 Teslim süresi uzar). Sen Teslim süresi uzar dedin → +2 puan, 2 ceza puanı.
+Adım 3b (Çözüm): Model %64 Karar modeliyle risk triyajı dedi (2. güçlü: %35 Asenkron review kuyruğu). Sen Asenkron review kuyruğu dedin → +4 puan, 2 ceza puanı.
 ----------------------------------------------------------------
-Toplam puan : 7 / 30 (ceza: -4)
+Toplam puan : 0 / 30 (ceza: -6)
 Seviye      : Acemi
-Rozetler    : -
-Model gecikmesi: ort. 955 ms (min 634, maks 1180) | üretken LLM referansı (ders notu, ölçülmedi): 5000-11000 ms → yaklaşık 5-12 kat daha hızlı karar.
+Rozetler    : Kritik Düşünür (bilinçli farklı seçim)
+Model gecikmesi: ort. 932 ms (min 573, maks 1517) | üretken LLM referansı (ders notu, ölçülmedi): 5000-11000 ms → yaklaşık 5-12 kat daha hızlı karar.
 ```
 
 **Gecikme notu:** Karnedeki süre, OpenRouter üzerinden **uçtan uca ölçülmüş** gerçek bir değerdir (her API çağrısında ölçülür) ve
