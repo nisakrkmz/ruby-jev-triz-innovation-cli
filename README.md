@@ -107,9 +107,47 @@ Cloudflare, Vercel, LangChain ve Langfuse Jev'i kendi ürünlerine/yönlendirme 
 Cloudflare model sayfası: <https://developers.cloudflare.com/ai/models/typesafe/jev/>). Bunlar altyapı entegrasyonlarıdır;
 bu şirketlerin kendi iş problemlerinde Jev kullandığına dair bir Fortune 500 vaka anlatımı değildir.
 
+### 4) Ek mühendislik ve platform örnekleri (Fortune 500 vakası olarak sunulmuyor)
+
+Bu örnekler, sabit seçenekli sınıflandırma ve yönlendirme işlerinde Jev'in LLM yerine denenebildiğini gösterir. Ancak
+hiçbiri kamuya açık kaynaklarda adı verilmiş bir Fortune 500 müşterisinin üretim vaka çalışması olarak tanımlanmıyor.
+
+**Çok dilli terminoloji incelemesi — Aryman Deshwal'ın kişisel paylaşımı.** Deshwal, çevrilmiş metindeki alana özgü ve
+belirsiz terimleri insan incelemesine göndermek için Gemini 3.7 Flash yerine Jev kullandığını bildiriyor. Aynı 200 örnekli
+değerlendirmede alana özgü terimlerde precision'ın %46,7'den %89,7'ye, recall'ın %53,8'den %100'e çıktığını; P90
+gecikmenin yaklaşık 2,2 saniyeden 800 ms'ye indiğini yazıyor. Bunlar paylaşım sahibinin kendi test sonuçlarıdır; işveren,
+müşteri veya bağımsız doğrulama belirtilmemiştir.
+
+Kaynak: <https://www.linkedin.com/posts/arymandeshwal_finally-got-a-chance-to-use-jev-by-typesafe-activity-7514102184729432064-LxG5>
+
+**Destek bileti triyajı — kişisel süreç anlatımları.** Lindy'nin yazısı, Bastian Körber'in Jev ile bir bilet triyaj
+akışı kurduğunu ve ucuz yönlendirme sayesinde bazı dallarda ek model çağrısı yerine normal kod kullanabildiğini aktarıyor.
+NextGen AI imzalı Towards AI yazısı da yazarın kendi destek triyaj hattında bir LLM adımını Jev ile değiştirdiğini
+anlatıyor. Bunlar şirket adı ve Fortune 500 müşteri dağıtımı belirtmeyen, bağımsız denetlenmemiş deneyim yazılarıdır.
+Jev'in yanıt alanı tanımlı seçeneklerle sınırlandırılabilir; bu, modelin doğru kararı her zaman vereceği anlamına gelmez.
+
+Kaynaklar: <https://www.lindy.ai/blog/jev-vs-llm>;
+<https://pub.towardsai.net/i-replaced-an-llm-with-jev-ai-heres-what-happened-516d9242d369>
+
+**Vercel AI Gateway — platform entegrasyonu ve kullanım ölçümü.** Vercel, Jev'i AI Gateway'de kullanıma açtığını ve
+ilk 24 saatte ücretli AI Gateway ekiplerinin yaklaşık %13'ünün Jev'i kullandığını bildiriyor. InfoQ ayrıca Vercel
+mühendisi Pranit Sharma'nın bir güvenlik sınıflandırıcısında Jev'i karşılaştırdığı ve 5-18 kat hız farkı bulduğunu
+bildirdiği testi aktarıyor. Bu kaynaklar
+Jev'in platformda sunulduğunu ve bir mühendislik testini destekler; Vercel'in kendi iş akışında üretim LLM'sini Jev ile
+değiştirdiğini veya Fortune 500 bir müşterinin kim olduğunu göstermez.
+
+Kaynaklar: <https://vercel.com/blog/ai-gateway-jev-model-launch>;
+<https://vercel.com/changelog/typesafe-ai-jev-now-available-on-ai-gateway>;
+<https://www.infoq.com/news/2026/10/typesafe-ai-jev-released/>
+
+**Builder.io notu:** Towards AI bağlantısı NextGen AI yazarının destek triyajı deneyimini anlatıyor. Bu kaynak üzerinden
+Builder.io'nun yaptığı ayrı bir karşılaştırmayı veya 1/170 maliyet sonucunu doğrulayamadım; doğrudan ve doğrulanabilir
+bir Builder.io kaynağı bulunmadan bu iddia vaka sonucu olarak kullanılmamıştır.
+
 ### Sınırlar ve dürüstlük notu
 
-- Yukarıdaki tüm performans rakamları TypeSafe'in kendi yayınlarına dayanır; bağımsız bir tekrar yoktur.
+- Jack & Jill rakamları TypeSafe'in vaka çalışmasına, Aryman Deshwal'ın metrikleri kendi LinkedIn paylaşımına,
+  Vercel'in kullanım oranı Vercel'in kendi raporuna dayanmaktadır; bunlar bağımsız tekrarlar değildir.
 - Fortune 500 iddiası doğrulanamamıştır. Bir şirket adı yazılmamasının sebebi "bulunamadı" değil, **kaynağın isim vermemesidir**.
 - Araştırma Aralık 2026'da, kamuya açık web kaynaklarıyla yapılmıştır. Daha sonra isim açıklanırsa bu bölüm güncellenmelidir.
 
