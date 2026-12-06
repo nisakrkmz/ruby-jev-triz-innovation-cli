@@ -1,0 +1,1 @@
+C:/Users/korkm/Desktop/ruby-odev/yenilik-algoritmasi/yenilik-algoritmasi/AGENTS.md
