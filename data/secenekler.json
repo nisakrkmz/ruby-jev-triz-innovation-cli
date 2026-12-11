@@ -1,0 +1,10 @@
+{
+  "soru": "Bu hasta randevusuna gelir mi?",
+  "talimat": "Bir hastane poliklinigi icin randevu triyaji yapiyorsun. Hastanin gecmisine ve randevu bilgilerine bakarak bu hastanin randevusuna gelip gelmeyecegini sec. Bilgiler karar vermek icin yetersiz veya celiskiliyse Hicbiri sec.",
+  "secenekler": [
+    { "id": "gelir",   "etiket": "Gelir",   "ipucu": "Hasta buyuk olasilikla randevu saatinde gelir; slot dolu kalir." },
+    { "id": "belki",   "etiket": "Belki",   "ipucu": "Gelip gelmeyecegi belirsiz; gelmeme riski orta duzeyde." },
+    { "id": "gelmez",  "etiket": "Gelmez",  "ipucu": "Hasta buyuk olasilikla gelmez (no-show); slot bos kalir." },
+    { "id": "hicbiri", "etiket": "Hiçbiri", "ipucu": "Verilen bilgiler bu hasta icin karar vermeye yetmiyor veya celiskili." }
+  ]
+}

@@ -1,0 +1,1502 @@
+[
+  {
+    "hasta": "G6-01",
+    "etiket": "normal",
+    "risk": 0.122,
+    "hata": null,
+    "secim": "gelir",
+    "guven": 0.65,
+    "sure_ms": 448,
+    "olasiliklar": {
+      "gelir": 0.74,
+      "belki": 0.24,
+      "gelmez": 0.0,
+      "hicbiri": 0.02
+    }
+  },
+  {
+    "hasta": "G6-02",
+    "etiket": "normal",
+    "risk": 0.089,
+    "hata": null,
+    "secim": "gelir",
+    "guven": 0.75,
+    "sure_ms": 448,
+    "olasiliklar": {
+      "gelir": 0.81,
+      "belki": 0.13,
+      "gelmez": 0.02,
+      "hicbiri": 0.04
+    }
+  },
+  {
+    "hasta": "G6-03",
+    "etiket": "normal",
+    "risk": 0.0,
+    "hata": null,
+    "secim": "gelir",
+    "guven": 0.97,
+    "sure_ms": 381,
+    "olasiliklar": {
+      "gelir": 0.98,
+      "belki": 0.0,
+      "gelmez": 0.0,
+      "hicbiri": 0.02
+    }
+  },
+  {
+    "hasta": "G6-04",
+    "etiket": "normal",
+    "risk": 0.0,
+    "hata": null,
+    "secim": "gelir",
+    "guven": 0.99,
+    "sure_ms": 378,
+    "olasiliklar": {
+      "gelir": 0.99,
+      "belki": 0.0,
+      "gelmez": 0.0,
+      "hicbiri": 0.01
+    }
+  },
+  {
+    "hasta": "G6-05",
+    "etiket": "normal",
+    "risk": 0.005,
+    "hata": null,
+    "secim": "gelir",
+    "guven": 0.97,
+    "sure_ms": 398,
+    "olasiliklar": {
+      "gelir": 0.98,
+      "belki": 0.01,
+      "gelmez": 0.0,
+      "hicbiri": 0.01
+    }
+  },
+  {
+    "hasta": "G6-06",
+    "etiket": "tampon",
+    "risk": 0.958,
+    "hata": null,
+    "secim": "gelmez",
+    "guven": 0.85,
+    "sure_ms": 344,
+    "olasiliklar": {
+      "gelir": 0.02,
+      "belki": 0.04,
+      "gelmez": 0.89,
+      "hicbiri": 0.05
+    }
+  },
+  {
+    "hasta": "G6-07",
+    "etiket": "normal",
+    "risk": 0.193,
+    "hata": null,
+    "secim": "gelir",
+    "guven": 0.47,
+    "sure_ms": 349,
+    "olasiliklar": {
+      "gelir": 0.6,
+      "belki": 0.35,
+      "gelmez": 0.01,
+      "hicbiri": 0.04
+    }
+  },
+  {
+    "hasta": "G6-08",
+    "etiket": "normal",
+    "risk": 0.005,
+    "hata": null,
+    "secim": "gelir",
+    "guven": 0.96,
+    "sure_ms": 390,
+    "olasiliklar": {
+      "gelir": 0.97,
+      "belki": 0.01,
+      "gelmez": 0.0,
+      "hicbiri": 0.02
+    }
+  },
+  {
+    "hasta": "G6-09",
+    "etiket": "belirsiz",
+    "risk": 0.223,
+    "hata": null,
+    "secim": "gelir",
+    "guven": 0.24,
+    "sure_ms": 318,
+    "olasiliklar": {
+      "gelir": 0.43,
+      "belki": 0.29,
+      "gelmez": 0.02,
+      "hicbiri": 0.26
+    }
+  },
+  {
+    "hasta": "G6-10",
+    "etiket": "normal",
+    "risk": 0.01,
+    "hata": null,
+    "secim": "gelir",
+    "guven": 0.96,
+    "sure_ms": 396,
+    "olasiliklar": {
+      "gelir": 0.97,
+      "belki": 0.02,
+      "gelmez": 0.0,
+      "hicbiri": 0.01
+    }
+  },
+  {
+    "hasta": "G6-11",
+    "etiket": "normal",
+    "risk": 0.237,
+    "hata": null,
+    "secim": "gelir",
+    "guven": 0.44,
+    "sure_ms": 413,
+    "olasiliklar": {
+      "gelir": 0.58,
+      "belki": 0.32,
+      "gelmez": 0.07,
+      "hicbiri": 0.03
+    }
+  },
+  {
+    "hasta": "G6-12",
+    "etiket": "tampon",
+    "risk": 0.995,
+    "hata": null,
+    "secim": "gelmez",
+    "guven": 0.95,
+    "sure_ms": 396,
+    "olasiliklar": {
+      "gelir": 0.0,
+      "belki": 0.01,
+      "gelmez": 0.96,
+      "hicbiri": 0.03
+    }
+  },
+  {
+    "hasta": "G6-13",
+    "etiket": "belirsiz",
+    "risk": 0.266,
+    "hata": null,
+    "secim": "gelir",
+    "guven": 0.37,
+    "sure_ms": 348,
+    "olasiliklar": {
+      "gelir": 0.53,
+      "belki": 0.35,
+      "gelmez": 0.08,
+      "hicbiri": 0.04
+    }
+  },
+  {
+    "hasta": "G6-14",
+    "etiket": "normal",
+    "risk": 0.0,
+    "hata": null,
+    "secim": "gelir",
+    "guven": 0.99,
+    "sure_ms": 360,
+    "olasiliklar": {
+      "gelir": 0.99,
+      "belki": 0.0,
+      "gelmez": 0.0,
+      "hicbiri": 0.01
+    }
+  },
+  {
+    "hasta": "G6-15",
+    "etiket": "tampon",
+    "risk": 0.874,
+    "hata": null,
+    "secim": "gelmez",
+    "guven": 0.65,
+    "sure_ms": 381,
+    "olasiliklar": {
+      "gelir": 0.03,
+      "belki": 0.18,
+      "gelmez": 0.74,
+      "hicbiri": 0.05
+    }
+  },
+  {
+    "hasta": "G6-16",
+    "etiket": "normal",
+    "risk": 0.005,
+    "hata": null,
+    "secim": "gelir",
+    "guven": 0.95,
+    "sure_ms": 349,
+    "olasiliklar": {
+      "gelir": 0.96,
+      "belki": 0.01,
+      "gelmez": 0.0,
+      "hicbiri": 0.03
+    }
+  },
+  {
+    "hasta": "G6-17",
+    "etiket": "tampon",
+    "risk": 0.978,
+    "hata": null,
+    "secim": "gelmez",
+    "guven": 0.87,
+    "sure_ms": 330,
+    "olasiliklar": {
+      "gelir": 0.01,
+      "belki": 0.02,
+      "gelmez": 0.9,
+      "hicbiri": 0.07
+    }
+  },
+  {
+    "hasta": "G6-18",
+    "etiket": "normal",
+    "risk": 0.01,
+    "hata": null,
+    "secim": "gelir",
+    "guven": 0.95,
+    "sure_ms": 346,
+    "olasiliklar": {
+      "gelir": 0.96,
+      "belki": 0.02,
+      "gelmez": 0.0,
+      "hicbiri": 0.02
+    }
+  },
+  {
+    "hasta": "G6-19",
+    "etiket": "normal",
+    "risk": 0.155,
+    "hata": null,
+    "secim": "gelir",
+    "guven": 0.6,
+    "sure_ms": 362,
+    "olasiliklar": {
+      "gelir": 0.7,
+      "belki": 0.24,
+      "gelmez": 0.03,
+      "hicbiri": 0.03
+    }
+  },
+  {
+    "hasta": "G6-20",
+    "etiket": "tampon",
+    "risk": 0.984,
+    "hata": null,
+    "secim": "gelmez",
+    "guven": 0.88,
+    "sure_ms": 329,
+    "olasiliklar": {
+      "gelir": 0.01,
+      "belki": 0.01,
+      "gelmez": 0.91,
+      "hicbiri": 0.07
+    }
+  },
+  {
+    "hasta": "G7-01",
+    "etiket": "normal",
+    "risk": 0.0,
+    "hata": null,
+    "secim": "gelir",
+    "guven": 0.99,
+    "sure_ms": 568,
+    "olasiliklar": {
+      "gelir": 0.99,
+      "belki": 0.0,
+      "gelmez": 0.0,
+      "hicbiri": 0.01
+    }
+  },
+  {
+    "hasta": "G7-02",
+    "etiket": "tampon",
+    "risk": 0.878,
+    "hata": null,
+    "secim": "gelmez",
+    "guven": 0.64,
+    "sure_ms": 466,
+    "olasiliklar": {
+      "gelir": 0.02,
+      "belki": 0.19,
+      "gelmez": 0.73,
+      "hicbiri": 0.06
+    }
+  },
+  {
+    "hasta": "G7-03",
+    "etiket": "normal",
+    "risk": 0.015,
+    "hata": null,
+    "secim": "gelir",
+    "guven": 0.95,
+    "sure_ms": 387,
+    "olasiliklar": {
+      "gelir": 0.96,
+      "belki": 0.03,
+      "gelmez": 0.0,
+      "hicbiri": 0.01
+    }
+  },
+  {
+    "hasta": "G7-04",
+    "etiket": "tampon",
+    "risk": 0.786,
+    "hata": null,
+    "secim": "gelmez",
+    "guven": 0.41,
+    "sure_ms": 487,
+    "olasiliklar": {
+      "gelir": 0.0,
+      "belki": 0.42,
+      "gelmez": 0.56,
+      "hicbiri": 0.02
+    }
+  },
+  {
+    "hasta": "G7-05",
+    "etiket": "normal",
+    "risk": 0.211,
+    "hata": null,
+    "secim": "gelir",
+    "guven": 0.44,
+    "sure_ms": 331,
+    "olasiliklar": {
+      "gelir": 0.58,
+      "belki": 0.37,
+      "gelmez": 0.02,
+      "hicbiri": 0.03
+    }
+  },
+  {
+    "hasta": "G7-06",
+    "etiket": "normal",
+    "risk": 0.188,
+    "hata": null,
+    "secim": "gelir",
+    "guven": 0.57,
+    "sure_ms": 334,
+    "olasiliklar": {
+      "gelir": 0.68,
+      "belki": 0.2,
+      "gelmez": 0.08,
+      "hicbiri": 0.04
+    }
+  },
+  {
+    "hasta": "G7-07",
+    "etiket": "normal",
+    "risk": 0.107,
+    "hata": null,
+    "secim": "gelir",
+    "guven": 0.72,
+    "sure_ms": 358,
+    "olasiliklar": {
+      "gelir": 0.79,
+      "belki": 0.17,
+      "gelmez": 0.02,
+      "hicbiri": 0.02
+    }
+  },
+  {
+    "hasta": "G7-08",
+    "etiket": "belirsiz",
+    "risk": 0.175,
+    "hata": null,
+    "secim": "gelir",
+    "guven": 0.37,
+    "sure_ms": 342,
+    "olasiliklar": {
+      "gelir": 0.53,
+      "belki": 0.26,
+      "gelmez": 0.01,
+      "hicbiri": 0.2
+    }
+  },
+  {
+    "hasta": "G7-09",
+    "etiket": "normal",
+    "risk": 0.056,
+    "hata": null,
+    "secim": "gelir",
+    "guven": 0.84,
+    "sure_ms": 364,
+    "olasiliklar": {
+      "gelir": 0.88,
+      "belki": 0.09,
+      "gelmez": 0.01,
+      "hicbiri": 0.02
+    }
+  },
+  {
+    "hasta": "G7-10",
+    "etiket": "normal",
+    "risk": 0.02,
+    "hata": null,
+    "secim": "gelir",
+    "guven": 0.92,
+    "sure_ms": 348,
+    "olasiliklar": {
+      "gelir": 0.94,
+      "belki": 0.04,
+      "gelmez": 0.0,
+      "hicbiri": 0.02
+    }
+  },
+  {
+    "hasta": "G7-11",
+    "etiket": "normal",
+    "risk": 0.0,
+    "hata": null,
+    "secim": "gelir",
+    "guven": 0.99,
+    "sure_ms": 332,
+    "olasiliklar": {
+      "gelir": 0.99,
+      "belki": 0.0,
+      "gelmez": 0.0,
+      "hicbiri": 0.01
+    }
+  },
+  {
+    "hasta": "G7-12",
+    "etiket": "tampon",
+    "risk": 0.958,
+    "hata": null,
+    "secim": "gelmez",
+    "guven": 0.87,
+    "sure_ms": 363,
+    "olasiliklar": {
+      "gelir": 0.02,
+      "belki": 0.04,
+      "gelmez": 0.9,
+      "hicbiri": 0.04
+    }
+  },
+  {
+    "hasta": "G7-13",
+    "etiket": "normal",
+    "risk": 0.005,
+    "hata": null,
+    "secim": "gelir",
+    "guven": 0.97,
+    "sure_ms": 315,
+    "olasiliklar": {
+      "gelir": 0.98,
+      "belki": 0.01,
+      "gelmez": 0.0,
+      "hicbiri": 0.01
+    }
+  },
+  {
+    "hasta": "G7-14",
+    "etiket": "tampon",
+    "risk": 0.901,
+    "hata": null,
+    "secim": "gelmez",
+    "guven": 0.71,
+    "sure_ms": 331,
+    "olasiliklar": {
+      "gelir": 0.01,
+      "belki": 0.17,
+      "gelmez": 0.78,
+      "hicbiri": 0.04
+    }
+  },
+  {
+    "hasta": "G7-15",
+    "etiket": "normal",
+    "risk": 0.025,
+    "hata": null,
+    "secim": "gelir",
+    "guven": 0.92,
+    "sure_ms": 345,
+    "olasiliklar": {
+      "gelir": 0.94,
+      "belki": 0.05,
+      "gelmez": 0.0,
+      "hicbiri": 0.01
+    }
+  },
+  {
+    "hasta": "G7-16",
+    "etiket": "belirsiz",
+    "risk": 0.344,
+    "hata": null,
+    "secim": "belki",
+    "guven": 0.32,
+    "sure_ms": 313,
+    "olasiliklar": {
+      "gelir": 0.28,
+      "belki": 0.49,
+      "gelmez": 0.03,
+      "hicbiri": 0.2
+    }
+  },
+  {
+    "hasta": "G7-17",
+    "etiket": "normal",
+    "risk": 0.469,
+    "hata": null,
+    "secim": "belki",
+    "guven": 0.72,
+    "sure_ms": 331,
+    "olasiliklar": {
+      "gelir": 0.12,
+      "belki": 0.79,
+      "gelmez": 0.06,
+      "hicbiri": 0.03
+    }
+  },
+  {
+    "hasta": "G7-18",
+    "etiket": "tampon",
+    "risk": 0.872,
+    "hata": null,
+    "secim": "gelmez",
+    "guven": 0.67,
+    "sure_ms": 363,
+    "olasiliklar": {
+      "gelir": 0.02,
+      "belki": 0.21,
+      "gelmez": 0.75,
+      "hicbiri": 0.02
+    }
+  },
+  {
+    "hasta": "G7-19",
+    "etiket": "tampon",
+    "risk": 0.995,
+    "hata": null,
+    "secim": "gelmez",
+    "guven": 0.96,
+    "sure_ms": 317,
+    "olasiliklar": {
+      "gelir": 0.0,
+      "belki": 0.01,
+      "gelmez": 0.97,
+      "hicbiri": 0.02
+    }
+  },
+  {
+    "hasta": "G7-20",
+    "etiket": "belirsiz",
+    "risk": 0.297,
+    "hata": null,
+    "secim": "belki",
+    "guven": 0.29,
+    "sure_ms": 413,
+    "olasiliklar": {
+      "gelir": 0.44,
+      "belki": 0.47,
+      "gelmez": 0.05,
+      "hicbiri": 0.04
+    }
+  },
+  {
+    "hasta": "G8-01",
+    "etiket": "normal",
+    "risk": 0.046,
+    "hata": null,
+    "secim": "gelir",
+    "guven": 0.84,
+    "sure_ms": 373,
+    "olasiliklar": {
+      "gelir": 0.88,
+      "belki": 0.09,
+      "gelmez": 0.0,
+      "hicbiri": 0.03
+    }
+  },
+  {
+    "hasta": "G8-02",
+    "etiket": "normal",
+    "risk": 0.01,
+    "hata": null,
+    "secim": "gelir",
+    "guven": 0.95,
+    "sure_ms": 411,
+    "olasiliklar": {
+      "gelir": 0.96,
+      "belki": 0.02,
+      "gelmez": 0.0,
+      "hicbiri": 0.02
+    }
+  },
+  {
+    "hasta": "G8-03",
+    "etiket": "belirsiz",
+    "risk": 0.574,
+    "hata": null,
+    "secim": "belki",
+    "guven": 0.21,
+    "sure_ms": 404,
+    "olasiliklar": {
+      "gelir": 0.11,
+      "belki": 0.41,
+      "gelmez": 0.22,
+      "hicbiri": 0.26
+    }
+  },
+  {
+    "hasta": "G8-04",
+    "etiket": "tampon",
+    "risk": 0.82,
+    "hata": null,
+    "secim": "gelmez",
+    "guven": 0.52,
+    "sure_ms": 410,
+    "olasiliklar": {
+      "gelir": 0.02,
+      "belki": 0.31,
+      "gelmez": 0.64,
+      "hicbiri": 0.03
+    }
+  },
+  {
+    "hasta": "G8-05",
+    "etiket": "normal",
+    "risk": 0.214,
+    "hata": null,
+    "secim": "gelir",
+    "guven": 0.47,
+    "sure_ms": 399,
+    "olasiliklar": {
+      "gelir": 0.6,
+      "belki": 0.34,
+      "gelmez": 0.04,
+      "hicbiri": 0.02
+    }
+  },
+  {
+    "hasta": "G8-06",
+    "etiket": "tampon",
+    "risk": 0.686,
+    "hata": null,
+    "secim": "belki",
+    "guven": 0.4,
+    "sure_ms": 367,
+    "olasiliklar": {
+      "gelir": 0.03,
+      "belki": 0.55,
+      "gelmez": 0.39,
+      "hicbiri": 0.03
+    }
+  },
+  {
+    "hasta": "G8-07",
+    "etiket": "normal",
+    "risk": 0.132,
+    "hata": null,
+    "secim": "gelir",
+    "guven": 0.61,
+    "sure_ms": 391,
+    "olasiliklar": {
+      "gelir": 0.71,
+      "belki": 0.23,
+      "gelmez": 0.01,
+      "hicbiri": 0.05
+    }
+  },
+  {
+    "hasta": "G8-08",
+    "etiket": "normal",
+    "risk": 0.087,
+    "hata": null,
+    "secim": "gelir",
+    "guven": 0.76,
+    "sure_ms": 404,
+    "olasiliklar": {
+      "gelir": 0.82,
+      "belki": 0.15,
+      "gelmez": 0.01,
+      "hicbiri": 0.02
+    }
+  },
+  {
+    "hasta": "G8-09",
+    "etiket": "normal",
+    "risk": 0.015,
+    "hata": null,
+    "secim": "gelir",
+    "guven": 0.95,
+    "sure_ms": 349,
+    "olasiliklar": {
+      "gelir": 0.96,
+      "belki": 0.03,
+      "gelmez": 0.0,
+      "hicbiri": 0.01
+    }
+  },
+  {
+    "hasta": "G8-10",
+    "etiket": "normal",
+    "risk": 0.015,
+    "hata": null,
+    "secim": "gelir",
+    "guven": 0.93,
+    "sure_ms": 394,
+    "olasiliklar": {
+      "gelir": 0.95,
+      "belki": 0.03,
+      "gelmez": 0.0,
+      "hicbiri": 0.02
+    }
+  },
+  {
+    "hasta": "G8-11",
+    "etiket": "belirsiz",
+    "risk": 0.418,
+    "hata": null,
+    "secim": "belki",
+    "guven": 0.37,
+    "sure_ms": 428,
+    "olasiliklar": {
+      "gelir": 0.3,
+      "belki": 0.53,
+      "gelmez": 0.14,
+      "hicbiri": 0.03
+    }
+  },
+  {
+    "hasta": "G8-12",
+    "etiket": "normal",
+    "risk": 0.02,
+    "hata": null,
+    "secim": "gelir",
+    "guven": 0.92,
+    "sure_ms": 367,
+    "olasiliklar": {
+      "gelir": 0.94,
+      "belki": 0.04,
+      "gelmez": 0.0,
+      "hicbiri": 0.02
+    }
+  },
+  {
+    "hasta": "G8-13",
+    "etiket": "normal",
+    "risk": 0.214,
+    "hata": null,
+    "secim": "gelir",
+    "guven": 0.48,
+    "sure_ms": 299,
+    "olasiliklar": {
+      "gelir": 0.61,
+      "belki": 0.29,
+      "gelmez": 0.06,
+      "hicbiri": 0.04
+    }
+  },
+  {
+    "hasta": "G8-14",
+    "etiket": "normal",
+    "risk": 0.005,
+    "hata": null,
+    "secim": "gelir",
+    "guven": 0.97,
+    "sure_ms": 362,
+    "olasiliklar": {
+      "gelir": 0.98,
+      "belki": 0.01,
+      "gelmez": 0.0,
+      "hicbiri": 0.01
+    }
+  },
+  {
+    "hasta": "G8-15",
+    "etiket": "normal",
+    "risk": 0.0,
+    "hata": null,
+    "secim": "gelir",
+    "guven": 0.97,
+    "sure_ms": 392,
+    "olasiliklar": {
+      "gelir": 0.98,
+      "belki": 0.0,
+      "gelmez": 0.0,
+      "hicbiri": 0.02
+    }
+  },
+  {
+    "hasta": "G8-16",
+    "etiket": "normal",
+    "risk": 0.065,
+    "hata": null,
+    "secim": "gelir",
+    "guven": 0.76,
+    "sure_ms": 407,
+    "olasiliklar": {
+      "gelir": 0.82,
+      "belki": 0.1,
+      "gelmez": 0.01,
+      "hicbiri": 0.07
+    }
+  },
+  {
+    "hasta": "G8-17",
+    "etiket": "tampon",
+    "risk": 0.858,
+    "hata": null,
+    "secim": "gelmez",
+    "guven": 0.59,
+    "sure_ms": 354,
+    "olasiliklar": {
+      "gelir": 0.01,
+      "belki": 0.25,
+      "gelmez": 0.69,
+      "hicbiri": 0.05
+    }
+  },
+  {
+    "hasta": "G8-18",
+    "etiket": "normal",
+    "risk": 0.005,
+    "hata": null,
+    "secim": "gelir",
+    "guven": 0.96,
+    "sure_ms": 334,
+    "olasiliklar": {
+      "gelir": 0.97,
+      "belki": 0.01,
+      "gelmez": 0.0,
+      "hicbiri": 0.02
+    }
+  },
+  {
+    "hasta": "G8-19",
+    "etiket": "belirsiz",
+    "risk": 0.351,
+    "hata": null,
+    "secim": "belki",
+    "guven": 0.36,
+    "sure_ms": 348,
+    "olasiliklar": {
+      "gelir": 0.37,
+      "belki": 0.52,
+      "gelmez": 0.08,
+      "hicbiri": 0.03
+    }
+  },
+  {
+    "hasta": "G8-20",
+    "etiket": "tampon",
+    "risk": 0.985,
+    "hata": null,
+    "secim": "gelmez",
+    "guven": 0.93,
+    "sure_ms": 367,
+    "olasiliklar": {
+      "gelir": 0.0,
+      "belki": 0.03,
+      "gelmez": 0.95,
+      "hicbiri": 0.02
+    }
+  },
+  {
+    "hasta": "G9-01",
+    "etiket": "normal",
+    "risk": 0.078,
+    "hata": null,
+    "secim": "gelir",
+    "guven": 0.76,
+    "sure_ms": 501,
+    "olasiliklar": {
+      "gelir": 0.82,
+      "belki": 0.13,
+      "gelmez": 0.01,
+      "hicbiri": 0.04
+    }
+  },
+  {
+    "hasta": "G9-02",
+    "etiket": "belirsiz",
+    "risk": 0.314,
+    "hata": null,
+    "secim": "belki",
+    "guven": 0.29,
+    "sure_ms": 438,
+    "olasiliklar": {
+      "gelir": 0.43,
+      "belki": 0.47,
+      "gelmez": 0.07,
+      "hicbiri": 0.03
+    }
+  },
+  {
+    "hasta": "G9-03",
+    "etiket": "normal",
+    "risk": 0.165,
+    "hata": null,
+    "secim": "gelir",
+    "guven": 0.56,
+    "sure_ms": 388,
+    "olasiliklar": {
+      "gelir": 0.67,
+      "belki": 0.28,
+      "gelmez": 0.02,
+      "hicbiri": 0.03
+    }
+  },
+  {
+    "hasta": "G9-04",
+    "etiket": "tampon",
+    "risk": 0.933,
+    "hata": null,
+    "secim": "gelmez",
+    "guven": 0.79,
+    "sure_ms": 489,
+    "olasiliklar": {
+      "gelir": 0.0,
+      "belki": 0.13,
+      "gelmez": 0.84,
+      "hicbiri": 0.03
+    }
+  },
+  {
+    "hasta": "G9-05",
+    "etiket": "normal",
+    "risk": 0.005,
+    "hata": null,
+    "secim": "gelir",
+    "guven": 0.92,
+    "sure_ms": 332,
+    "olasiliklar": {
+      "gelir": 0.94,
+      "belki": 0.01,
+      "gelmez": 0.0,
+      "hicbiri": 0.05
+    }
+  },
+  {
+    "hasta": "G9-06",
+    "etiket": "normal",
+    "risk": 0.041,
+    "hata": null,
+    "secim": "gelir",
+    "guven": 0.87,
+    "sure_ms": 317,
+    "olasiliklar": {
+      "gelir": 0.9,
+      "belki": 0.08,
+      "gelmez": 0.0,
+      "hicbiri": 0.02
+    }
+  },
+  {
+    "hasta": "G9-07",
+    "etiket": "belirsiz",
+    "risk": 0.401,
+    "hata": null,
+    "secim": "belki",
+    "guven": 0.19,
+    "sure_ms": 343,
+    "olasiliklar": {
+      "gelir": 0.23,
+      "belki": 0.39,
+      "gelmez": 0.09,
+      "hicbiri": 0.29
+    }
+  },
+  {
+    "hasta": "G9-08",
+    "etiket": "normal",
+    "risk": 0.149,
+    "hata": null,
+    "secim": "gelir",
+    "guven": 0.6,
+    "sure_ms": 373,
+    "olasiliklar": {
+      "gelir": 0.7,
+      "belki": 0.25,
+      "gelmez": 0.02,
+      "hicbiri": 0.03
+    }
+  },
+  {
+    "hasta": "G9-09",
+    "etiket": "normal",
+    "risk": 0.005,
+    "hata": null,
+    "secim": "gelir",
+    "guven": 0.97,
+    "sure_ms": 331,
+    "olasiliklar": {
+      "gelir": 0.98,
+      "belki": 0.01,
+      "gelmez": 0.0,
+      "hicbiri": 0.01
+    }
+  },
+  {
+    "hasta": "G9-10",
+    "etiket": "normal",
+    "risk": 0.196,
+    "hata": null,
+    "secim": "gelir",
+    "guven": 0.53,
+    "sure_ms": 333,
+    "olasiliklar": {
+      "gelir": 0.65,
+      "belki": 0.26,
+      "gelmez": 0.06,
+      "hicbiri": 0.03
+    }
+  },
+  {
+    "hasta": "G9-11",
+    "etiket": "normal",
+    "risk": 0.01,
+    "hata": null,
+    "secim": "gelir",
+    "guven": 0.96,
+    "sure_ms": 348,
+    "olasiliklar": {
+      "gelir": 0.97,
+      "belki": 0.02,
+      "gelmez": 0.0,
+      "hicbiri": 0.01
+    }
+  },
+  {
+    "hasta": "G9-12",
+    "etiket": "tampon",
+    "risk": 0.859,
+    "hata": null,
+    "secim": "gelmez",
+    "guven": 0.6,
+    "sure_ms": 335,
+    "olasiliklar": {
+      "gelir": 0.01,
+      "belki": 0.25,
+      "gelmez": 0.7,
+      "hicbiri": 0.04
+    }
+  },
+  {
+    "hasta": "G9-13",
+    "etiket": "normal",
+    "risk": 0.113,
+    "hata": null,
+    "secim": "gelir",
+    "guven": 0.69,
+    "sure_ms": 321,
+    "olasiliklar": {
+      "gelir": 0.77,
+      "belki": 0.18,
+      "gelmez": 0.02,
+      "hicbiri": 0.03
+    }
+  },
+  {
+    "hasta": "G9-14",
+    "etiket": "normal",
+    "risk": 0.191,
+    "hata": null,
+    "secim": "gelir",
+    "guven": 0.49,
+    "sure_ms": 347,
+    "olasiliklar": {
+      "gelir": 0.62,
+      "belki": 0.28,
+      "gelmez": 0.04,
+      "hicbiri": 0.06
+    }
+  },
+  {
+    "hasta": "G9-15",
+    "etiket": "normal",
+    "risk": 0.026,
+    "hata": null,
+    "secim": "gelir",
+    "guven": 0.91,
+    "sure_ms": 316,
+    "olasiliklar": {
+      "gelir": 0.93,
+      "belki": 0.05,
+      "gelmez": 0.0,
+      "hicbiri": 0.02
+    }
+  },
+  {
+    "hasta": "G9-16",
+    "etiket": "tampon",
+    "risk": 0.942,
+    "hata": null,
+    "secim": "gelmez",
+    "guven": 0.81,
+    "sure_ms": 314,
+    "olasiliklar": {
+      "gelir": 0.02,
+      "belki": 0.07,
+      "gelmez": 0.86,
+      "hicbiri": 0.05
+    }
+  },
+  {
+    "hasta": "G9-17",
+    "etiket": "normal",
+    "risk": 0.026,
+    "hata": null,
+    "secim": "gelir",
+    "guven": 0.91,
+    "sure_ms": 350,
+    "olasiliklar": {
+      "gelir": 0.93,
+      "belki": 0.03,
+      "gelmez": 0.01,
+      "hicbiri": 0.03
+    }
+  },
+  {
+    "hasta": "G9-18",
+    "etiket": "normal",
+    "risk": 0.141,
+    "hata": null,
+    "secim": "gelir",
+    "guven": 0.6,
+    "sure_ms": 289,
+    "olasiliklar": {
+      "gelir": 0.7,
+      "belki": 0.25,
+      "gelmez": 0.01,
+      "hicbiri": 0.04
+    }
+  },
+  {
+    "hasta": "G9-19",
+    "etiket": "normal",
+    "risk": 0.188,
+    "hata": null,
+    "secim": "gelir",
+    "guven": 0.51,
+    "sure_ms": 333,
+    "olasiliklar": {
+      "gelir": 0.63,
+      "belki": 0.3,
+      "gelmez": 0.03,
+      "hicbiri": 0.04
+    }
+  },
+  {
+    "hasta": "G9-20",
+    "etiket": "normal",
+    "risk": 0.066,
+    "hata": null,
+    "secim": "gelir",
+    "guven": 0.81,
+    "sure_ms": 341,
+    "olasiliklar": {
+      "gelir": 0.86,
+      "belki": 0.13,
+      "gelmez": 0.0,
+      "hicbiri": 0.01
+    }
+  },
+  {
+    "hasta": "G10-01",
+    "etiket": "normal",
+    "risk": 0.015,
+    "hata": null,
+    "secim": "gelir",
+    "guven": 0.93,
+    "sure_ms": 369,
+    "olasiliklar": {
+      "gelir": 0.95,
+      "belki": 0.03,
+      "gelmez": 0.0,
+      "hicbiri": 0.02
+    }
+  },
+  {
+    "hasta": "G10-02",
+    "etiket": "normal",
+    "risk": 0.005,
+    "hata": null,
+    "secim": "gelir",
+    "guven": 0.97,
+    "sure_ms": 480,
+    "olasiliklar": {
+      "gelir": 0.98,
+      "belki": 0.01,
+      "gelmez": 0.0,
+      "hicbiri": 0.01
+    }
+  },
+  {
+    "hasta": "G10-03",
+    "etiket": "normal",
+    "risk": 0.196,
+    "hata": null,
+    "secim": "gelir",
+    "guven": 0.48,
+    "sure_ms": 431,
+    "olasiliklar": {
+      "gelir": 0.61,
+      "belki": 0.34,
+      "gelmez": 0.02,
+      "hicbiri": 0.03
+    }
+  },
+  {
+    "hasta": "G10-04",
+    "etiket": "normal",
+    "risk": 0.026,
+    "hata": null,
+    "secim": "gelir",
+    "guven": 0.91,
+    "sure_ms": 452,
+    "olasiliklar": {
+      "gelir": 0.93,
+      "belki": 0.05,
+      "gelmez": 0.0,
+      "hicbiri": 0.02
+    }
+  },
+  {
+    "hasta": "G10-05",
+    "etiket": "normal",
+    "risk": 0.107,
+    "hata": null,
+    "secim": "gelir",
+    "guven": 0.47,
+    "sure_ms": 305,
+    "olasiliklar": {
+      "gelir": 0.6,
+      "belki": 0.14,
+      "gelmez": 0.01,
+      "hicbiri": 0.25
+    }
+  },
+  {
+    "hasta": "G10-06",
+    "etiket": "normal",
+    "risk": 0.0,
+    "hata": null,
+    "secim": "gelir",
+    "guven": 0.99,
+    "sure_ms": 351,
+    "olasiliklar": {
+      "gelir": 0.99,
+      "belki": 0.0,
+      "gelmez": 0.0,
+      "hicbiri": 0.01
+    }
+  },
+  {
+    "hasta": "G10-07",
+    "etiket": "normal",
+    "risk": 0.036,
+    "hata": null,
+    "secim": "gelir",
+    "guven": 0.88,
+    "sure_ms": 344,
+    "olasiliklar": {
+      "gelir": 0.91,
+      "belki": 0.07,
+      "gelmez": 0.0,
+      "hicbiri": 0.02
+    }
+  },
+  {
+    "hasta": "G10-08",
+    "etiket": "belirsiz",
+    "risk": 0.255,
+    "hata": null,
+    "secim": "gelir",
+    "guven": 0.33,
+    "sure_ms": 366,
+    "olasiliklar": {
+      "gelir": 0.5,
+      "belki": 0.46,
+      "gelmez": 0.02,
+      "hicbiri": 0.02
+    }
+  },
+  {
+    "hasta": "G10-09",
+    "etiket": "normal",
+    "risk": 0.01,
+    "hata": null,
+    "secim": "gelir",
+    "guven": 0.93,
+    "sure_ms": 378,
+    "olasiliklar": {
+      "gelir": 0.95,
+      "belki": 0.02,
+      "gelmez": 0.0,
+      "hicbiri": 0.03
+    }
+  },
+  {
+    "hasta": "G10-10",
+    "etiket": "belirsiz",
+    "risk": 0.323,
+    "hata": null,
+    "secim": "gelir",
+    "guven": 0.27,
+    "sure_ms": 316,
+    "olasiliklar": {
+      "gelir": 0.45,
+      "belki": 0.4,
+      "gelmez": 0.11,
+      "hicbiri": 0.04
+    }
+  },
+  {
+    "hasta": "G10-11",
+    "etiket": "tampon",
+    "risk": 0.942,
+    "hata": null,
+    "secim": "gelmez",
+    "guven": 0.8,
+    "sure_ms": 341,
+    "olasiliklar": {
+      "gelir": 0.01,
+      "belki": 0.09,
+      "gelmez": 0.85,
+      "hicbiri": 0.05
+    }
+  },
+  {
+    "hasta": "G10-12",
+    "etiket": "normal",
+    "risk": 0.155,
+    "hata": null,
+    "secim": "gelir",
+    "guven": 0.45,
+    "sure_ms": 333,
+    "olasiliklar": {
+      "gelir": 0.59,
+      "belki": 0.24,
+      "gelmez": 0.01,
+      "hicbiri": 0.16
+    }
+  },
+  {
+    "hasta": "G10-13",
+    "etiket": "normal",
+    "risk": 0.173,
+    "hata": null,
+    "secim": "gelir",
+    "guven": 0.57,
+    "sure_ms": 318,
+    "olasiliklar": {
+      "gelir": 0.68,
+      "belki": 0.26,
+      "gelmez": 0.04,
+      "hicbiri": 0.02
+    }
+  },
+  {
+    "hasta": "G10-14",
+    "etiket": "normal",
+    "risk": 0.061,
+    "hata": null,
+    "secim": "gelir",
+    "guven": 0.81,
+    "sure_ms": 381,
+    "olasiliklar": {
+      "gelir": 0.86,
+      "belki": 0.12,
+      "gelmez": 0.0,
+      "hicbiri": 0.02
+    }
+  },
+  {
+    "hasta": "G10-15",
+    "etiket": "belirsiz",
+    "risk": 0.284,
+    "hata": null,
+    "secim": "gelir",
+    "guven": 0.29,
+    "sure_ms": 391,
+    "olasiliklar": {
+      "gelir": 0.47,
+      "belki": 0.45,
+      "gelmez": 0.05,
+      "hicbiri": 0.03
+    }
+  },
+  {
+    "hasta": "G10-16",
+    "etiket": "normal",
+    "risk": 0.036,
+    "hata": null,
+    "secim": "gelir",
+    "guven": 0.88,
+    "sure_ms": 389,
+    "olasiliklar": {
+      "gelir": 0.91,
+      "belki": 0.07,
+      "gelmez": 0.0,
+      "hicbiri": 0.02
+    }
+  },
+  {
+    "hasta": "G10-17",
+    "etiket": "normal",
+    "risk": 0.191,
+    "hata": null,
+    "secim": "gelir",
+    "guven": 0.51,
+    "sure_ms": 336,
+    "olasiliklar": {
+      "gelir": 0.63,
+      "belki": 0.31,
+      "gelmez": 0.03,
+      "hicbiri": 0.03
+    }
+  },
+  {
+    "hasta": "G10-18",
+    "etiket": "normal",
+    "risk": 0.214,
+    "hata": null,
+    "secim": "gelir",
+    "guven": 0.47,
+    "sure_ms": 334,
+    "olasiliklar": {
+      "gelir": 0.6,
+      "belki": 0.34,
+      "gelmez": 0.04,
+      "hicbiri": 0.02
+    }
+  },
+  {
+    "hasta": "G10-19",
+    "etiket": "normal",
+    "risk": 0.01,
+    "hata": null,
+    "secim": "gelir",
+    "guven": 0.93,
+    "sure_ms": 348,
+    "olasiliklar": {
+      "gelir": 0.95,
+      "belki": 0.02,
+      "gelmez": 0.0,
+      "hicbiri": 0.03
+    }
+  },
+  {
+    "hasta": "G10-20",
+    "etiket": "normal",
+    "risk": 0.097,
+    "hata": null,
+    "secim": "gelir",
+    "guven": 0.73,
+    "sure_ms": 373,
+    "olasiliklar": {
+      "gelir": 0.8,
+      "belki": 0.17,
+      "gelmez": 0.01,
+      "hicbiri": 0.02
+    }
+  }
+]

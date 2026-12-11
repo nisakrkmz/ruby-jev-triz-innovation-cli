@@ -1,0 +1,18 @@
+{
+  "aciklama": "Tek doktorlu Dahiliye poliklinigi, sabah seansi. Tum sureler dakika.",
+  "baslangic_saati": "09:00",
+  "slot_dk": 15,
+  "slot_sayisi": 20,
+  "muayene_dk_ortalama": 15,
+  "muayene_dk_sapma": 4,
+  "muayene_dk_min": 6,
+  "varis_sapma_dk": [-10, 5],
+  "kor_fazla_kayit_orani": 0.20,
+  "jev_risk_esigi": 0.50,
+  "jev_min_guven": 0.40,
+  "jev_gunluk_butce": 3,
+  "ayar_gunleri": [1, 2, 3, 4, 5],
+  "test_gunleri": [6, 7, 8, 9, 10],
+  "tekrar": 30,
+  "paralel_istek": 4
+}

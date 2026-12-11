@@ -1,245 +1,187 @@
-# Yenilik Algoritması (Ruby CLI)
+# Vaka #3: Hastane randevusunda fazla kayıt (Ruby CLI + Jev + TRIZ)
 
-Hız (System 1 karar modeli: TypeSafe **Jev** / Decision API) ile Altshuller'in **TRIZ** fikrini birleştiren terminal oyunu.
-Bir mühendislik problemini çözerken başka bir şeyin bozulduğunu (çelişki) görür, TRIZ çözüm adayını seçersin;
-karar modeli aynı seçeneklerden kalibreli olasılıklarla **paralel** seçer ve karne seni modelle karşılaştırır.
+## Vaka: Devlet hastanesi Dahiliye polikliniği: gelmeyen hastanın boş bıraktığı slotu, bekleme süresini patlatmadan doldurmak
 
-## Kurulum ve çalıştırma
+| | |
+|---|---|
+| **Kim acı çekiyor?** | Hastalar (bekleme), doktor (boş slot / fazla mesai), hastane (kapasite kaybı) |
+| **↑ İyileşen** | Poliklinik doluluğu (**%**): doktorun seans içinde muayeneyle geçen süresi / seans süresi |
+| **↓ Bozulan** | Hasta bekleme süresi (**dk**): randevu saatinden muayeneye kadar geçen süre (ort. ve P90) |
+| **Çelişki** | Gelmeyenleri telafi etmek için fazla kayıt yaparsan doluluk artar; ama herkes gelirse kuyruk ve bekleme patlar |
+| **TRIZ** | **#11 Önceden önlem** (karar randevu gününden önce verilir, ek hasta bekleme listesinden önceden çağrılır) + **#16 Kısmi eylem** (fazla kaydı her yere biraz değil, yalnızca en riskli birkaç slota yap) + **koşulda ayırma** (slot yalnızca "gelmeme riski yüksek **ve** model emin" koşulunda iki kişilik olur) |
+| **Jev karar noktası** | "Bu hasta randevusuna gelir mi?" → **[Gelir, Belki, Gelmez, Hiçbiri]** |
+| **Hiçbiri / hata** | O slota fazla kayıt **yapılmaz**; program risk uydurmaz (fail-closed) |
 
-Gereksinim: Ruby 3.4 (`.ruby-version`), sadece standart kütüphane (net/http, uri, json, minitest).
+### Öncesi / sonrası ölçüm (test günleri 6-10, 5 koşu)
 
-**API anahtarı:** Karar modeline [OpenRouter](https://openrouter.ai) üzerinden erişilir. Bu projede OpenRouter hesabından
-alınan bir API anahtarı kullanıldı (anahtarlar: <https://openrouter.ai/settings/keys>). Anahtar koda, README'ye veya git
-geçmişine **yazılmaz**; program onu `ENV.fetch("OPENROUTER_API_KEY")` ile okur.
+<!-- OLCUM_BASLA -->
+| Ölçüm (5 koşu ort. ± ss) | Fazla kayıt yok | Kör fazla kayıt (önce) | Jev + TRIZ tampon (sonra) |
+| --- | --- | --- | --- |
+| ↑ Poliklinik doluluğu (%) | 76.5 ± 7.2 | 89.0 ± 5.3 | 85.6 ± 4.8 |
+| ↓ Ortalama hasta bekleme (dk) | 2.7 ± 0.9 | 11.3 ± 3.9 | 6.7 ± 1.6 |
+| P90 hasta bekleme (dk) | 7.2 ± 1.6 | 23.8 ± 5.9 | 15.4 ± 2.8 |
+| Doktor fazla mesaisi (dk) | 3.4 ± 1.8 | 21.8 ± 9.0 | 12.4 ± 2.9 |
+| Muayene edilen hasta (kişi/gün) | 15.4 ± 1.5 | 19.2 ± 1.6 | 17.8 ± 1.0 |
+| Fazla kayıt (ek hasta/gün) | 0.0 ± 0.0 | 4.0 ± 0.0 | 2.6 ± 0.9 |
+| Karar süresi (ms / hasta) | — | — | 369 (min 289, maks 568) |
 
-```bash
-# macOS / Linux
-export OPENROUTER_API_KEY=sk-or-...
-# Windows PowerShell
-$env:OPENROUTER_API_KEY="sk-or-..."
+| Koşu (gün) | Kör: doluluk % / bekleme dk | Jev: doluluk % / bekleme dk | Jev etiketleri (tampon/normal/Hiçbiri-belirsiz/hata) |
+| --- | --- | --- | --- |
+| 6 | 89.1 / 7.7 | 83.5 / 4.2 | 5 / 13 / 2 / 0 |
+| 7 | 81.1 / 7.7 | 78.5 / 6.4 | 6 / 11 / 3 / 0 |
+| 8 | 89.6 / 13.2 | 86.9 / 7.9 | 4 / 13 / 3 / 0 |
+| 9 | 89.2 / 11.0 | 88.4 / 8.3 | 3 / 15 / 2 / 0 |
+| 10 | 96.1 / 16.8 | 90.7 / 6.7 | 1 / 16 / 3 / 0 |
 
-ruby yenilik.rb
+Kaynak: `olcumler/olcum_test.md` (`ruby uygulama.rb olc`, model `typesafe/jev-1.13`, 100 gerçek Jev kararı).
+Jev aynı hastaya her çalıştırmada birebir aynı olasılıkları vermez; tekrar ölçümde Jev sütunu birkaç onda bir oynayabilir
+(önceki bir çalıştırmada bekleme 6,5 dk, doluluk %85,8 çıktı).
+<!-- OLCUM_BITIR -->
+
+**Sonuç:** Kör fazla kayda göre ortalama bekleme **%41** (11,3 → 6,7 dk), P90 bekleme 23,8 → 15,4 dk, fazla mesai
+21,8 → 12,4 dk düştü. Bedeli doluluktan **3,4 puan** (89,0 → 85,6). Fazla kayıt yapmamaya göre Jev doluluğu 9,1 puan
+artırıyor ve bunun için beklemeye 4,0 dk ekliyor. Kör kayıt ise 12,5 puan için 8,6 dk ekliyor. Çelişki tamamen yok
+olmadı; ama doluluk artışının büyük kısmı çok daha az beklemeyle alınıyor.
+
+**Önce** = kör fazla kayıt: hastaya bakmadan kapasitenin %20'si kadar slota (günde 4) eşit aralıklarla ikinci hasta yazılır.
+**Sonra** = Jev + TRIZ tampon: Jev'in riskli dediği slotlardan en riskli en çok 3 tanesine ek hasta yazılır.
+"Fazla kayıt yok" referans içindir. Her koşu = 1 simüle gün (farklı 20 hasta), 30 dünya tekrarı ortalaması;
+üç politika **aynı** tohumlarla oynatılır.
+
+**Ayar ve test ayrımı:** Kural (günlük bütçe 3) yalnızca **1-5. günlere** bakılarak seçildi
+(`ruby uygulama.rb olc --ayar` → `olcumler/olcum_ayar.md`: bekleme 11,6 → 7,8 dk, doluluk 88,4 → 86,8).
+Yukarıdaki tablo, kural seçilirken hiç bakılmayan **6-10. günlerden** gelir.
+
+**İlk denemem başarısız oldu.** İlk kural "riski ≥ 0,50 olan **her** slota ek hasta" idi. 1-5. günlerde
+doluluk %93,7, ama bekleme **17,0 dk**, yani kör kayıttan da kötüydü. Kayıtlı kararları simülasyonla karşılaştırınca
+Jev'in hastaları doğru sıraladığını gördüm: "riskli" dediklerinin gerçek gelme olasılığı ort. 0,51, "normal"
+dediklerininki 0,86. Ama riski olduğundan yüksek söylüyordu (ort. 0,79, gerçekte ~0,49). Bu yüzden günde 5,4 slotu
+iki kişilik yapıyordu. Çözüm, Jev'in **sıralamasına** güvenip **olasılığının büyüklüğüne** güvenmemek oldu: en riskli 3 slot.
+
+### Çalıştırma
+
+```powershell
+$env:OPENROUTER_API_KEY="sk-or-..."   # bash: export OPENROUTER_API_KEY=sk-or-...   (koda/git'e yazılmaz)
+ruby uygulama.rb              # canlı demo: her kararın süresi (ms) ekranda + günün karnesi
+ruby uygulama.rb olc          # öncesi/sonrası ölçüm, test günleri 6-10 (yukarıdaki tablo)
+ruby uygulama.rb olc --ayar   # aynı ölçüm, kuralın ayarlandığı 1-5. günler
+ruby uygulama.rb oyna         # 3 turlu fazla kayıt oyunu: ek hastaları sen ve Jev yerleştirir
+ruby uygulama.rb tahmin       # tahmin oyunu: 5 hasta için "gelir mi?", sen vs Jev
+ruby -Ilib -Itest test/all.rb # testler: ağsız, anahtar gerekmez
 ```
 
-İsteğe bağlı ortam değişkenleri: `DECISION_API_URL` (varsayılan OpenRouter Decisions API),
-`DECISION_MODEL` (varsayılan `typesafe/jev-1.13`), `NO_COLOR=1` (renkli çıktıyı kapatır).
+Ruby 3.4 (`.ruby-version`), yalnızca standart kütüphane. Seçenekler: `--gun N`, `--kosu N`, `--ayar`.
 
-Testler (ağsız, API anahtarı gerekmez):
+### Yapamadıklarım
 
-```bash
-ruby -Ilib -Itest test/all.rb
-```
+- **Gerçek hastane verisi yok.** Hastalar sentetik (`tools/hasta_uret.rb`, sabit tohum). Hastanın gelip gelmediği,
+  no-show literatüründe sık geçen etkenlerle (geçmiş gelmeme oranı, randevunun kaç gün önce alındığı, SMS teyidi,
+  uzaklık, yaş) kurduğum bir lojistik modelle simüle ediliyor (`lib/randevu/dunya.rb`). Katsayılar gerçek bir
+  hastaneye kalibre **edilmedi**; ortalama gelme oranı ~%74 olacak şekilde seçildi. Sonuçlar bu modele bağlıdır.
+- **Simülasyonun bilgisi Jev'den avantajlı.** Dünya modelini ben yazdığım için "doğru" etkenleri biliyorum; Jev ise yalnızca
+  hasta kartını görüyor. Gerçek hayatta etkenler daha karışık, Jev'in isabeti daha düşük olabilir.
+- **Çelişki tam aşılmadı.** Test günlerinde doluluk 3,4 puan düştü. Kendi koyduğum "Çelişki Avcısı" sınırı
+  (en çok 3 puan kayıp) kıl payı geçilemedi. Bütçe 3 yerine 4 olsa doluluk korunur, ama bekleme kazancı küçülür.
+- **Ayar kaba.** Yalnızca günlük bütçe (3) 1-5. günlerde seçildi. Risk eşiği 0,50 ve en düşük güven 0,40
+  (`data/klinik.json`) başlangıç değerleri olarak kaldı. Ayar ve test için 5'er gün az; gerçek bir çalışmada çok daha fazla gün gerekir.
+- **Jev kalibre değil.** Jev riskleri olduğundan yüksek söylüyor. Ben yalnızca sıralamasını kullandım, olasılıkları
+  düzeltmedim (ör. ayar günlerinden bir kalibrasyon eğrisi çıkarılabilirdi).
+- **Tek doktor, tek seans, sabit 15 dk slot.** Acil hasta, doktor molası, farklı muayene tipleri modellenmedi.
+- **Maliyet (₺/$) ölçülmedi.** Karar başına token/ücret bilgisini OpenRouter yanıtından okuyup raporlamadım; yalnızca karar süresi (ms) ölçülüyor.
+- **Gecikme uçtan uca.** Karar süresi OpenRouter üzerinden ağ dahil ölçülüyor; Jev'in kendi çıkarım süresi değil.
 
-## Akış
+---
 
-1. **Niyet:** Serbest metinle problemini yazarsın.
-2. **Problem:** 5 aday + "Hiçbiri / Diğer". Sen seçersin; karar modeli aynı anda (ayrı thread) seçer, cevabını görmezsin.
-3. **Çelişki ve çözüm:** "Bu problemi çözerken ne bozulur?" (3 aday + Hiçbiri), sonra TRIZ çözüm adayı (3 aday + Hiçbiri).
-4. **Karne:** Seçimlerin, modelin olasılıkları, puan/ceza, seviye, rozet ve modelin yanıt süresi (ms). Birden fazla tur oynanabilir.
-
-## Karar modeli entegrasyonu
-
-`lib/yenilik/decision_client.rb`, Net::HTTP + JSON ile OpenRouter Decisions API'ye (alpha) tek soruluk bir `choice`
-isteği atar (`state`, `questions.karar.instructions`, `criteria`). Yanıttan `choice`, `probabilities` ve `confidence` okunur.
-Şema kaynağı: <https://openrouter.ai/docs/guides/community/jev-tutorial.md>. Aynı şemayı konuşan başka decision modelleri
-için `DECISION_MODEL` / `DECISION_API_URL` değiştirilebilir (güven eşiklerini yeniden doğrula).
-
-## Puanlama
-
-- **Puan** = modelin senin seçimine verdiği olasılık x 10 (yuvarlanır). Model %80 dediğin şeye sen de dersen +8.
-- **Ceza** = modelin en olası seçeneğinden farklı seçersen -2 ceza puanı.
-- **Fail-closed:** Model "Hiçbiri" derse, güveni `0.40` altındaysa veya API hata verirse adım **puanlanmaz**, uyarı basılır.
-  Belirsiz bir modelle ödül/ceza dağıtılmaz (eşik kod içinde `Scoring::MIN_CONFIDENCE`; kendi veriyle ayarlanmalı).
-- **Seviye:** Acemi, Çırak, Mühendis, Usta Mucit (Altshuller). **Rozetler:** Refleks, Kritik Düşünür, Temkinli Sistem.
-
-## Fortune 500 + TypeSafe Jev araştırması
-
-### Sonuç (kısa)
-
-Araştırma yapıldı; **adı açıklanmış ve doğrulanabilir bir Fortune 500 şirketinin Jev kullanım senaryosu kamuya açık değil.**
-Kaynaksız bir şirket adı yazmamak için bu bölümde Fortune 500 örneği **uydurulmamıştır**. Bunun yerine, iddianın kendisini,
-neden doğrulanamadığını ve adı verilmiş, kaynaklı en güçlü gerçek üretim örneğini (Jack & Jill) belgeledim.
-
-### 1) "Fortune 500'ün bir kısmı Jev kullanıyor" iddiası ve neden doğrulanamıyor
-
-| Kaynak | Söylediği | Müşteri adı |
-|---|---|---|
-| TypeSafe (9 Ekim 2026 Series A duyurusu) | Fortune 500'ün yaklaşık **üçte biri** Jev kullanıyor | Verilmemiş |
-| TypeSafe CEO'su Diogo Almeida'nın WSJ'ye verdiği demeç (AI Weekly özeti, 2 Ekim 2026) | Fortune 500 şirketlerinin yaklaşık **%25**'i Jev'i kullanıyor | Verilmemiş |
-| Bloomberg, 9 Ekim 2026 | Aynı iddiayı aktarıyor; şirket **hiçbir isim vermeyi reddetmiş** | Verilmemiş |
-| a16z yatırım yazısı | Fortune 500 şirketlerinin **%25**'i Jev'i entegre etmiş | Verilmemiş |
-
-- CEO açıklamasını aktaran AI Weekly özeti: <https://aiweekly.co/alerts/typesafe-says-jev-reaches-25-of-fortune-500-trillion-tokens-daily>
-- WSJ'nin özgün haberi: <https://www.wsj.com/tech/ai/startup-typesafe-ais-jev-model-sparks-copycats-talk-of-llm-alternatives-e39ff57d>
-- Bloomberg: <https://www.bloomberg.com/news/articles/2026-10-09/andreessen-horowitz-backs-jev-maker-at-7-5-billion-value>
-- a16z: <https://a16z.com/announcement/investing-in-typesafe-ai/>
-
-CEO'nun WSJ'ye verdiği demeç AI Weekly tarafından aktarılıyor; WSJ haberi isim vermiyor ve doğrudan erişim ücret duvarının
-arkasında olabilir. Rakamlar birbirinden farklı (üçte bir ve %25), "kullanım"ın ne anlama geldiği (pilot mu, üretim mi)
-tanımlanmamış ve hiçbir bağımsız doğrulama yok. Bunlar Fortune 500'den adlandırılmış müşteri referansları değil,
-TypeSafe ve yatırımcısının benimsenme iddialarıdır. Bu yüzden belirli bir şirkete veya doğrulanmış bir kullanım senaryosuna
-atfedilmemiştir.
-
-### 2) Adı verilmiş, kaynaklı en güçlü üretim örneği: Jack & Jill
-
-Jack & Jill bir Fortune 500 şirketi **değildir** (5.000'den fazla şirketle çalışan, yapay zekâ ajanlarıyla yürüyen bir yetenek
-pazaryeri). Ancak Jev'in LLM yerine gerçek üretimde kullanıldığının, adı ve rakamlarıyla yayımlanmış en net örneği budur.
-
-Kaynak (TypeSafe'in kendi case study'si, yani vendor kaynağı): <https://typesafe.ai/blog/jack-jill-jev-case-study>
-
-- **Problem:** Aday eşleştirme hattındaki kilit bir aşamada adayları puanlamak (yüksek hacimli, kapalı uçlu karar).
-- **Çözüm:** İlk testten sonraki 10 gün içinde, o aşamadaki çağrıların %100'ünde Gemini 3.1 Flash Lite yerine Jev kullanıldı.
-- **Sonuç (case study'ye göre):**
-  - Maliyet: 1.000 adayı puanlamak 0,755 dolardan 0,092 dolara düştü (**%88** daha ucuz).
-  - Hız: Adayı eleme süresi medyan 20,3 sn'den 10,3 sn'ye indi (**yaklaşık 2 kat**).
-  - Kalite: Kalite kaybı olmadığı belirtiliyor (baseline %93,9).
-  - Yıllık 500 bin dolar tasarruf bir **projeksiyondur**, gerçekleşmiş rakam değildir.
-
-**Neden LLM yerine Jev?** Aday puanlama "bu aday ne kadar uygun" türünden, cevabı baştan bilinen seçenekler ya da bir ölçek
-üzerinde verilen bir karardır; metin üretmek gerekmez. Jev tipli ve olasılıklı çıktı verdiği için kod sonucu hiç ayrıştırmadan
-bir eşikle dallandırabilir (otomatik geç / insana göster). Bu da aynı kalitede, çok daha düşük maliyet ve gecikmeyle sonuçlanıyor.
-Bu proje de aynı mantığı kullanıyor: LLM'e "üret" demek yerine modele "şu seçeneklerden hangisi" diye soruyoruz.
-
-### 3) Platform entegrasyonları (Fortune 500 müşteri senaryosu değil)
-
-Cloudflare, Vercel, LangChain ve Langfuse Jev'i kendi ürünlerine/yönlendirme katmanlarına eklemiştir
-(Forbes, 19 Eylül 2026: <https://www.forbes.com/sites/josipamajic/2026/09/19/jev-cuts-ai-decision-costs-100x-and-vercel-cloudflare-rushed-to-add-it/>;
-Cloudflare model sayfası: <https://developers.cloudflare.com/ai/models/typesafe/jev/>). Bunlar altyapı entegrasyonlarıdır;
-bu şirketlerin kendi iş problemlerinde Jev kullandığına dair bir Fortune 500 vaka anlatımı değildir.
-
-### 4) Ek mühendislik ve platform örnekleri (Fortune 500 vakası olarak sunulmuyor)
-
-Bu örnekler, sabit seçenekli sınıflandırma ve yönlendirme işlerinde Jev'in LLM yerine denenebildiğini gösterir. Ancak
-hiçbiri kamuya açık kaynaklarda adı verilmiş bir Fortune 500 müşterisinin üretim vaka çalışması olarak tanımlanmıyor.
-
-**Çok dilli terminoloji incelemesi — Aryman Deshwal'ın kişisel paylaşımı.** Deshwal, çevrilmiş metindeki alana özgü ve
-belirsiz terimleri insan incelemesine göndermek için Gemini 3.7 Flash yerine Jev kullandığını bildiriyor. Aynı 200 örnekli
-değerlendirmede alana özgü terimlerde precision'ın %46,7'den %89,7'ye, recall'ın %53,8'den %100'e çıktığını; P90
-gecikmenin yaklaşık 2,2 saniyeden 800 ms'ye indiğini yazıyor. Bunlar paylaşım sahibinin kendi test sonuçlarıdır; işveren,
-müşteri veya bağımsız doğrulama belirtilmemiştir.
-
-Kaynak: <https://www.linkedin.com/posts/arymandeshwal_finally-got-a-chance-to-use-jev-by-typesafe-activity-7514102184729432064-LxG5>
-
-**Destek bileti triyajı — kişisel süreç anlatımları.** Lindy'nin yazısı, Bastian Körber'in Jev ile bir bilet triyaj
-akışı kurduğunu ve ucuz yönlendirme sayesinde bazı dallarda ek model çağrısı yerine normal kod kullanabildiğini aktarıyor.
-NextGen AI imzalı Towards AI yazısı da yazarın kendi destek triyaj hattında bir LLM adımını Jev ile değiştirdiğini
-anlatıyor. Bunlar şirket adı ve Fortune 500 müşteri dağıtımı belirtmeyen, bağımsız denetlenmemiş deneyim yazılarıdır.
-Jev'in yanıt alanı tanımlı seçeneklerle sınırlandırılabilir; bu, modelin doğru kararı her zaman vereceği anlamına gelmez.
-
-Kaynaklar: <https://www.lindy.ai/blog/jev-vs-llm>;
-<https://pub.towardsai.net/i-replaced-an-llm-with-jev-ai-heres-what-happened-516d9242d369>
-
-**Vercel AI Gateway — platform entegrasyonu ve kullanım ölçümü.** Vercel, Jev'i AI Gateway'de kullanıma açtığını ve
-ilk 24 saatte ücretli AI Gateway ekiplerinin yaklaşık %13'ünün Jev'i kullandığını bildiriyor. InfoQ ayrıca Vercel
-mühendisi Pranit Sharma'nın bir güvenlik sınıflandırıcısında Jev'i karşılaştırdığı ve 5-18 kat hız farkı bulduğunu
-bildirdiği testi aktarıyor. Bu kaynaklar
-Jev'in platformda sunulduğunu ve bir mühendislik testini destekler; Vercel'in kendi iş akışında üretim LLM'sini Jev ile
-değiştirdiğini veya Fortune 500 bir müşterinin kim olduğunu göstermez.
-
-Kaynaklar: <https://vercel.com/blog/ai-gateway-jev-model-launch>;
-<https://vercel.com/changelog/typesafe-ai-jev-now-available-on-ai-gateway>;
-<https://www.infoq.com/news/2026/10/typesafe-ai-jev-released/>
-
-**Builder.io notu:** Towards AI bağlantısı NextGen AI yazarının destek triyajı deneyimini anlatıyor. Bu kaynak üzerinden
-Builder.io'nun yaptığı ayrı bir karşılaştırmayı veya 1/170 maliyet sonucunu doğrulayamadım; doğrudan ve doğrulanabilir
-bir Builder.io kaynağı bulunmadan bu iddia vaka sonucu olarak kullanılmamıştır.
-
-### Sınırlar ve dürüstlük notu
-
-- Jack & Jill rakamları TypeSafe'in vaka çalışmasına, Aryman Deshwal'ın metrikleri kendi LinkedIn paylaşımına,
-  Vercel'in kullanım oranı Vercel'in kendi raporuna dayanmaktadır; bunlar bağımsız tekrarlar değildir.
-- Fortune 500 iddiası doğrulanamamıştır. Bir şirket adı yazılmamasının sebebi "bulunamadı" değil, **kaynağın isim vermemesidir**.
-- Araştırma Aralık 2026'da, kamuya açık web kaynaklarıyla yapılmıştır. Daha sonra isim açıklanırsa bu bölüm güncellenmelidir.
-
-## Örnek terminal çıktısı
-
-Gerçek OpenRouter API anahtarıyla (`typesafe/jev-1.13`) alınmış gerçek bir oturum:
+## Nasıl çalışıyor?
 
 ```
->> ruby yenilik.rb
-
-Adım 1 (Niyet): Yaşadığın yazılım mühendisliği problemi / niyetin nedir?
-  (örn. "Uygulamam çok yavaş" ya da "AI ile günde 10.000 satır kod üretiyoruz, review darboğaz oldu")
-> Uygulamam çok yavaş
-
-Adım 2 (Problem): Hangisi iyileştirmek istediğin asıl problem?
-  1) Uygulama yavaş
-       Yanıt süreleri uzun, kullanıcılar bekliyor.
-  2) AI ile çok kod üretiliyor, code review darboğaz oldu
-       Günde binlerce satır üretiliyor, insan review yetişemiyor.
-  3) Test süiti çok uzun sürüyor
-       CI dakikalarca, hatta saatlerce bekliyor.
-  4) Yayına çıkmak riskli ve yavaş
-       Her deploy korku yaratıyor, yayınlar seyrek.
-  5) Kod tekrarını azaltmak için kütüphane ekledik, dış bağımlılıklar çoğaldı
-       Tekrar azaldı ama bağımlılık zinciri büyüdü.
-  6) Hiçbiri / Diğer
-       Listedeki seçeneklerin hiçbiri durumu doğru anlatmıyor.
-Seçimin (1-6): 1
-   (model kararını verdi: 1180 ms)
-
-Adım 3a (Çelişki): Bu problemi çözerken NE BOZULUR / negatif etkilenir?
-  1) Veri tazeliği / doğruluğu bozulur
-       Hızlanırken kullanıcı eski ya da yanlış veri görebilir.
-  2) Bellek ve altyapı maliyeti artar
-       Hız için daha çok bellek ve makine gerekir.
-  3) Kod karmaşıklığı artar
-       Optimizasyonlar kodu okunmaz hale getirir.
-  4) Hiçbiri / Diğer
-       Listedeki seçeneklerin hiçbiri durumu doğru anlatmıyor.
-Seçimin (1-4): 3
-   (model kararını verdi: 634 ms)
-
-Adım 3b (Çözüm): Bu çelişkiyi aşmak için hangi TRIZ / mühendislik çözümünü seçersin?
-  1) Profil çıkar, tek darboğazı düzelt [TRIZ: Yerel kalite]
-       Sadece ölçülen en yavaş noktayı değiştirir.
-  2) Asenkron kuyruk [TRIZ: Aracı]
-       Ağır işi arka plana taşır, istek hızlı döner.
-  3) Sistemi baştan yaz [TRIZ: Kaba kuvvet (TRIZ dışı)]
-       Radikal yeniden yazım.
-  4) Hiçbiri / Diğer
-       Listedeki seçeneklerin hiçbiri durumu doğru anlatmıyor.
-Seçimin (1-4): 3
-   (model kararını verdi: 1051 ms)
-
-Bir tur daha (yeni senaryo)? (e/h): h
-
-================================================================
-KARNE - YENİLİK ALGORİTMASI
-================================================================
-+-------------------+------------------------+----------------------------+------+
-| Adım              | Sen                    | Model (en olası)           | Puan |
-+-------------------+------------------------+----------------------------+------+
-| Adım 2 (Problem)  | AI ile çok kod üretil… | Uygulama yavaş %100        | -2   |
-| Adım 3a (Çelişki) | Teslim süresi uzar     | Hata kaçırma riski ar… %74 | 0    |
-| Adım 3b (Çözüm)   | Asenkron review kuyru… | Karar modeliyle risk … %64 | +2   |
-+-------------------+------------------------+----------------------------+------+
-
-Adım 2 (Problem): Model %100 Uygulama yavaş dedi (2. güçlü: %0 AI ile çok kod üretiliyor, code review darboğaz oldu). Sen AI ile çok kod üretiliyor, code review darboğaz oldu dedin → +0 puan, 2 ceza puanı.
-Adım 3a (Çelişki): Model %74 Hata kaçırma riski artar dedi (2. güçlü: %21 Teslim süresi uzar). Sen Teslim süresi uzar dedin → +2 puan, 2 ceza puanı.
-Adım 3b (Çözüm): Model %64 Karar modeliyle risk triyajı dedi (2. güçlü: %35 Asenkron review kuyruğu). Sen Asenkron review kuyruğu dedin → +4 puan, 2 ceza puanı.
-----------------------------------------------------------------
-Toplam puan : 0 / 30 (ceza: -6)
-Seviye      : Acemi
-Rozetler    : Kritik Düşünür (bilinçli farklı seçim)
-Model gecikmesi: ort. 932 ms (min 573, maks 1517) | üretken LLM referansı (ders notu, ölçülmedi): 5000-11000 ms → yaklaşık 5-12 kat daha hızlı karar.
+data/hastalar.json ──► Hasta kartı ──► Jev: "Gelir mi?" ──► risk = P(gelmez) + ½·P(belki)
+                                        [gelir, belki,          │
+                                         gelmez, Hiçbiri]        ▼
+                              Hiçbiri / güven < 0.40 / hata ──► BELİRSİZ: fazla kayıt yok (uydurma yok)
+                              risk ≥ 0.50                   ──► TAMPON adayı: en riskli 3'üne bekleme listesinden ek hasta
+                              aksi halde                    ──► NORMAL
+                                                                 │
+          Politika (fazla kayıt yok / kör / Jev tampon) ──► Simülasyon (tek doktor kuyruğu, 30 tekrar)
+                                                                 │
+                                       Doluluk %, bekleme dk, P90, fazla mesai ──► Karne + rozet
 ```
 
-**Gecikme notu:** Karnedeki süre, OpenRouter üzerinden **uçtan uca ölçülmüş** gerçek bir değerdir (her API çağrısında ölçülür) ve
-ders notundaki 100-250 ms referansından yüksektir. "Üretken LLM" aralığı (5-11 sn) ise ders notundan alınmış bir referanstır;
-bu projede ölçülmemiştir.
+### Jev karar noktası
 
-## Dosya yapısı
+- **Soru:** "Bu hasta randevusuna gelir mi?" (`data/secenekler.json`)
+- **State (Jev'in gördüğü her şey):** yaş, önceki randevu sayısı, önceki gelmediği randevu sayısı, randevunun kaç gün önce
+  alındığı, SMS hatırlatmasını onaylayıp onaylamadığı, hastaneye uzaklık (km). Gerçek gelme olasılığı Jev'e **gönderilmez** (testi var).
+- **Olasılıklar karar modelinden gelir:** `risk = (P(gelmez) + 0,5·P(belki)) / (1 − P(Hiçbiri))`. Politikalarda `rand` veya sabit olasılık yok.
+- **Hiçbiri:** Jev "Hiçbiri" derse o hasta için risk hesaplanmaz, slota ek hasta yazılmaz, ekranda
+  "Hiçbiri: cevap uydurulmadı" yazar. Güven 0,40 altındaysa ya da API hata verirse de aynı şey olur.
+- **Hız:** 20 hasta, 4 paralel istekle (thread havuzu) sorulur; her kararın süresi (ms) canlı demoda satır satır görünür.
+
+### TRIZ gerekçesi
+
+Klasik çözüm (kör fazla kayıt) **teknik çelişkiyi** olduğu gibi bırakır: doluluğu artırmak için seçilen parametre
+(fazla kayıt oranı) beklemeyi doğrudan bozar. Bunu **fiziksel çelişkiye** çevirdim: *slot hem tek kişilik olmalı
+(gelecek hasta beklemesin) hem iki kişilik olmalı (gelmeyecek hastanın yeri boş kalmasın).* Ayırma ilkesi bunu çözer:
+
+- **Koşulda ayırma:** Slot, yalnızca hastanın gelmeme riski yüksek **ve** modelin emin olduğu koşulda iki kişilik olur.
+- **#16 Kısmi / aşırı eylem:** Fazla kaydı tüm güne yaymak yerine yalnızca gerekli slotlara uygulamak. Kısmi
+  eylemin dozu da sınırlı: günde en çok 3 ek hasta, Jev'in en riskli bulduğu slotlara (kör kayıt 4 yazar).
+- **#11 Önceden önlem (tampon):** Karar randevu gününden önce verilir; ek hasta bekleme listesinden önceden çağrılır
+  (bekleme listesindekiler bir gün önce teyit verdiği için gelme olasılıkları yüksektir).
+
+Kod: `lib/randevu/politika.rb` (`jev_tampon`) ve `lib/randevu/triyaj.rb` (`etiketle`).
+
+### Simülasyon
+
+- 09:00 başlangıçlı, 20 × 15 dk slot (300 dk seans), tek doktor. Muayene süresi ~N(15, 4) dk (en az 6), varış ±10/+5 dk.
+- Doktor gelmiş hastaları varış sırasıyla alır. **Bekleme** = muayene başlangıcı − max(varış, randevu saati).
+  **Doluluk** = seans içindeki muayene süresi / 300 dk. Seans sonrası muayene **fazla mesai** sayılır.
+- **Ortak rastgele sayılar:** Bir hastanın (tohum, kimlik) çifti her politikada aynı geliş/süre sonucunu verir.
+  Politikalar arasındaki fark şanstan değil, karardan gelir.
+
+### Oyunlaştırma
+
+- **Günün karnesi** (`ruby uygulama.rb`): her politika için puan = doluluk(%) − 2 × bekleme(dk) − 0,5 × fazla mesai(dk),
+  harf notu (A-F) ve rozetler: *Dolu Salon* (doluluk ≥ %85), *Hasta Dostu* (bekleme ≤ 8 dk), *Mesai Bekçisi*
+  (fazla mesai ≤ 10 dk). Jev, kör fazla kayda göre doluluğu en çok 3 puan kaybedip beklemeyi düşürürse **Çelişki Avcısı**.
+- **Fazla kayıt oyunu, 3 tur** (`ruby uygulama.rb oyna`): Oyun vakanın kendi kararını oynatır. Her tur bir gün.
+  20 hasta kartını görürsün ve bekleme listesinden en çok 3 ek hastayı hangi slotlara yazacağını seçersin. Jev aynı
+  anda, arka plan thread'inde, 20 hastayı triyaj eder. Sonra senin planın, Jev'in planı ve kör fazla kayıt aynı dünya tohumlarıyla
+  simüle edilir. Her plan için doluluk, bekleme, fazla mesai, **ceza puanı** ve harf notu verilir; turun kazananı ilan edilir.
+  Son karnede tur skoru (Sen x - y Jev), toplam puan, ikinizin **karar süreleri (ms)** ve rozetler var: *Baş Sekreter* /
+  *Jev'le Başa Baş* / *Çırak Sekreter*, *Kör Kayda Son*, *Çelişki Avcısı*.
+- **Tahmin oyunu** (`ruby uygulama.rb tahmin`): 5 hasta kartı. Sen ve Jev aynı anda "gelir mi?" tahmini yaparsınız,
+  sonra simülasyon gerçeği açıklar. Doğru gelir/gelmez +3, yanlış −2 ceza, Belki +1, Hiçbiri 0.
+
+### Testler
+
+`ruby -Ilib -Itest test/all.rb`: 44 test, ağa çıkmaz. Gerçek istemciyle aynı `#sec` mesajına cevap veren `SahteModel`
+ve sahte HTTP taşıyıcı kullanılır. Kapsanan konular: yanıt ayrıştırma (pattern matching), "Hiçbiri" → cevap uydurmama,
+düşük güven / API hatası → fazla kayıt yok, ağ hatasında `retry`, risk hesabı, politika slotları, bütçe aşılınca
+en riskli slotların seçilmesi, ayar/test günlerinin ayrık olması, kuyruk simülasyonu (elle kurulmuş günler), ölçüm
+tabloları, karne, iki oyunun girdisi (geçersiz girdi tekrar sorulur), Jev "Hiçbiri" derse oyunda da ek hasta yazmaması.
+
+### Dosya yapısı
 
 ```
-yenilik.rb                      giriş noktası
-lib/yenilik.rb                  yükleyici
-lib/yenilik/catalog.rb          problem / çelişki / TRIZ çözüm verisi
-lib/yenilik/decision_client.rb  Net::HTTP + JSON istemcisi
-lib/yenilik/scoring.rb          puan, ceza, fail-closed, seviye, rozet
-lib/yenilik/report.rb           karne biçimlendirme, gecikme kıyası
-lib/yenilik/game.rb             oyun akışı (paralel model thread'i)
-test/                           Minitest (ağsız)
-AGENTS.md  CLAUDE.md            proje kuralları (CLAUDE.md -> AGENTS.md sembolik bağ)
-.ruby-version                   3.4
+uygulama.rb                    giriş noktası (yenilik.rb de bunu çalıştırır)
+lib/randevu/veri.rb            data/ okuyucu, Hasta / Gun / Klinik (Data.define)
+lib/randevu/karar_istemcisi.rb Net::HTTP + JSON, OpenRouter Decisions API (Jev)
+lib/randevu/triyaj.rb          Jev karar noktası, risk, etiket, paralel istek
+lib/randevu/politika.rb        fazla kayıt yok / kör (önce) / Jev + TRIZ tampon (sonra)
+lib/randevu/dunya.rb           simüle gerçeklik (Jev görmez)
+lib/randevu/simulasyon.rb      tek doktor kuyruğu, metrikler
+lib/randevu/olcum.rb           koşular, ortalama ± ss, tablolar
+lib/randevu/karne.rb           puan, ceza, harf notu, rozet
+lib/randevu/tur_oyunu.rb       3 turlu fazla kayıt oyunu (sen vs Jev vs kör)
+lib/randevu/oyun.rb            tahmin oyunu
+lib/randevu/cli.rb             komutlar
+data/                          secenekler.json, klinik.json, hastalar.json (sentetik, 10 gün)
+tools/hasta_uret.rb            sentetik hasta üreticisi
+olcumler/                      gerçek ölçümler: olcum_test.md, olcum_ayar.md + Jev'in tüm kararları (json)
+test/                          Minitest (ağsız)
+docs/jev-arastirma.md          önceki ödevin Fortune 500 + Jev araştırması
+AGENTS.md, CLAUDE.md           proje kuralları (CLAUDE.md → AGENTS.md sembolik bağ)
 ```
+
+Atıf: Jev + TRIZ fikri: YZM379, Dr. Nurettin ŞENYER. Vaka, kura ile atanan #3 numaralı vakadır (`odev-31-celiski.md`).
